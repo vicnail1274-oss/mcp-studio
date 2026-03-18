@@ -1,14 +1,15 @@
 {
   "compilerOptions": {
-    "declaration": true,
+    "target": "node22",
     "module": "commonjs",
+    "lib": ["node22"],
     "outDir": "./dist",
     "rootDir": "./src",
-    "target": "ES2022",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    "declaration": true
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"]
