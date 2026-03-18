@@ -1,29 +1,19 @@
 #!/usr/bin/env node
 
-import { Command, ux } from '@oclif/core';
-import { CliUx } from '@oclif/core/ux';
+const { App } = require('@oclif/core');
+const { Command, flags } = require('@oclif/core');
 
-export class MainCommand extends Command {
-  static description = 'MCP Studio - Scaffold and manage MCP Servers';
+class MyCommand extends Command {
+  static flags = {
+    name: flags.string({ char: 'n', description: 'Name of the MCP server' }),
+  };
 
-  static examples = [
-    '$ mcp-studio create my-server',
-    '$ mcp-studio test --url http://localhost:3000',
-  ];
-
-  async run(): Promise<void> {
-    this.log('MCP Studio v1.0.0');
-    this.log('Usage: mcp-studio <command>');
-    this.log('');
-    CliUx.ux.table([
-      { name: 'create', description: 'Scaffold a new MCP Server project' },
-      { name: 'test', description: 'Test an MCP Server connection' },
-    ], {
-      name: { header: 'Command' },
-      description: { header: 'Description' },
-    });
+  async run() {
+    const { flags } = await this.parse(MyCommand);
+    console.log('MCP Studio CLI');
+    console.log('Available commands: create, test');
+    console.log('Run: npx mcp-studio create --name my-server');
   }
 }
 
-export { CreateCommand } from './commands/create.js';
-export { TestCommand } from './commands/test.js';
+module.exports = MyCommand;
