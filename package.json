@@ -1,33 +1,25 @@
 {
   "name": "mcp-studio",
   "version": "1.0.0",
-  "description": "CLI tool to scaffold and manage MCP Servers",
-  "main": "dist/index.js",
+  "description": "CLI tool to scaffold and test MCP Servers in seconds",
+  "main": "bin/run.js",
   "bin": {
     "mcp-studio": "bin/run.js"
   },
   "scripts": {
-    "build": "tsc",
-    "postpack": "rm -rf dist",
-    "prepack": "npm run build",
-    "test": "echo \"Tests coming soon\" && exit 0"
+    "test": "node src/commands/test.js --file ./dist/index.js"
   },
   "keywords": [
     "mcp",
     "model-context-protocol",
     "cli",
-    "scaffold"
+    "scaffold",
+    "mcp-server"
   ],
   "author": "MCP Studio",
   "license": "MIT",
+  "preferGlobal": true,
   "dependencies": {
-    "@oclif/core": "^4",
-    "@oclif/plugin-help": "^6",
-    "@oclif/plugin-not-found": "^3"
-  },
-  "devDependencies": {
-    "@types/node": "^22",
-    "oclif": "^4",
-    "typescript": "^5"
+    "@modelcontextprotocol/sdk": "^1.27.1"
   }
 }

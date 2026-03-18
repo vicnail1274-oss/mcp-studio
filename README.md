@@ -1,29 +1,65 @@
-# MCP Studio CLI
+# MCP Studio
 
-CLI tool to scaffold and manage MCP Servers.
+**Build MCP Servers in seconds, not hours.**
 
-## Installation
+CLI tool to scaffold, test, and manage MCP (Model Context Protocol) Servers.
+
+## Quick Start
 
 ```bash
-npm install -g mcp-studio
+npx mcp-studio create --name my-server
+cd my-server
+npm install
+npm start
 ```
 
-## Usage
+That's it. Your MCP Server is ready.
+
+## Commands
+
+### create
+
+Generate a new MCP Server project from template.
 
 ```bash
-# Create a new MCP Server
-mcp-studio create my-server
-
-# Test an MCP Server
-mcp-studio test --url http://localhost:3000
+npx mcp-studio create --name <server-name>
 ```
 
-## Development
-
+Example:
 ```bash
+npx mcp-studio create --name github-mcp
+cd github-mcp
 npm install
 npm run build
-npm link  # Link globally for testing
+npm start  # starts on stdio
+```
+
+### test
+
+Test an existing MCP Server binary.
+
+```bash
+npx mcp-studio test --file ./dist/index.js
+```
+
+## What is MCP?
+
+MCP (Model Context Protocol) is an open protocol that enables LLM applications to connect with external data sources and tools. Learn more at [modelcontextprotocol.io](https://modelcontextprotocol.io).
+
+## Templates
+
+Currently ships with 1 template:
+- **default** — Basic MCP Server with tools, resources, and prompts
+
+More templates coming soon.
+
+## For Developers
+
+```bash
+git clone https://github.com/YOUR_USER/mcp-studio.git
+cd mcp-studio
+npm install
+npm test
 ```
 
 ## License
